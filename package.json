@@ -1,0 +1,137 @@
+{
+  "name": "cwrap",
+  "displayName": "Comment Wrapper",
+  "description": "Wrap comments at a specified column as you type or on-demand. Supports adding new languages via configuration.",
+  "version": "0.0.1",
+  "publisher": "cwrap",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cwrap.wrapComment",
+        "title": "Wrap Comment",
+        "category": "CWrap"
+      },
+      {
+        "command": "cwrap.wrapFile",
+        "title": "Wrap All Comments in File",
+        "category": "CWrap"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cwrap.wrapComment",
+        "key": "alt+q",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Comment Wrapper (CWrap)",
+      "properties": {
+        "cwrap.column": {
+          "type": "number",
+          "default": 80,
+          "description": "The column at which to wrap comments."
+        },
+        "cwrap.autoWrap": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically wrap comments as you type."
+        },
+        "cwrap.languages": {
+          "type": "object",
+          "default": {
+            "javascript": {
+              "lineComment": "//",
+              "blockCommentStart": "/*",
+              "blockCommentEnd": "*/"
+            },
+            "typescript": {
+              "lineComment": "//",
+              "blockCommentStart": "/*",
+              "blockCommentEnd": "*/"
+            },
+            "python": {
+              "lineComment": "#"
+            },
+            "ruby": {
+              "lineComment": "#"
+            },
+            "shellscript": {
+              "lineComment": "#"
+            },
+            "c": {
+              "lineComment": "//",
+              "blockCommentStart": "/*",
+              "blockCommentEnd": "*/"
+            },
+            "cpp": {
+              "lineComment": "//",
+              "blockCommentStart": "/*",
+              "blockCommentEnd": "*/"
+            },
+            "java": {
+              "lineComment": "//",
+              "blockCommentStart": "/*",
+              "blockCommentEnd": "*/"
+            },
+            "rust": {
+              "lineComment": "//",
+              "blockCommentStart": "/*",
+              "blockCommentEnd": "*/"
+            },
+            "go": {
+              "lineComment": "//",
+              "blockCommentStart": "/*",
+              "blockCommentEnd": "*/"
+            },
+            "css": {
+              "blockCommentStart": "/*",
+              "blockCommentEnd": "*/"
+            },
+            "html": {
+              "blockCommentStart": "<!--",
+              "blockCommentEnd": "-->"
+            },
+            "lua": {
+              "lineComment": "--",
+              "blockCommentStart": "--[[",
+              "blockCommentEnd": "]]"
+            }
+          },
+          "description": "Language comment syntax definitions. Add new languages or override existing ones. Each language can have lineComment, blockCommentStart, and blockCommentEnd."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@vscode/test-electron": "^2.3.8",
+    "@vscode/vsce": "^3.7.1",
+    "eslint": "^8.56.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.3"
+  }
+}
