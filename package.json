@@ -3,7 +3,11 @@
   "displayName": "Comment Wrapper",
   "description": "Wrap comments at a specified column as you type or on-demand. Supports adding new languages via configuration.",
   "version": "0.0.1",
-  "publisher": "cwrap",
+  "repository": { 
+    "url": "https://github.com/eyeree/cwrap" 
+  },
+  "license": "MIT",
+  "publisher": "eyeree",
   "engines": {
     "vscode": "^1.85.0"
   },
